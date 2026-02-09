@@ -1,0 +1,24 @@
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score
+
+
+iris = load_iris()
+data = iris.data
+target = iris.target
+
+data_train, data_test, target_train, target_test = train_test_split(data, target, test_size = 0.2)
+
+mlp = MLPClassifier(hidden_layer_sizes=(10,), max_iter=1000)
+
+print('Model created, about to train...')
+
+mlp.fit(data_train, target_train)
+
+print('Model trained, about to test...')
+
+predictions = mlp.predict(data_test)
+
+print(f'accuracy: {accuracy_score(target_test, predictions)}')
+
